@@ -1,0 +1,46 @@
+# RetroLook
+
+RetroLook adds Quick Look previews and thumbnails for old graphics formats to Finder on macOS:
+
+| Format         | Extensions |
+| -------------- | ---------- |
+| PCX image | `.pcx` |
+| PaintShop Pro image | `.psp`, `.pspimage` |
+| MacPaint image | `.mac` |
+| ANSI art | `.ans`, `.ansi` |
+| Z80 assembly source (shown as text by macOS) | `.z80`, `.asm` |
+
+## Installing
+
+RetroLook is built from source on your Mac. It needs macOS 13 or later, Go, and Xcode or its command line
+tools:
+
+```sh
+go install samuelks.com/quicklook/cmd/goql@latest
+goql install samuelks.com/retrolook
+```
+
+To update or remove it:
+
+```sh
+goql upgrade RetroLook
+goql uninstall RetroLook
+```
+
+If a file doesn't show a preview, run `goql doctor FILE` in a copy of this repository.
+
+## Developing
+
+RetroLook uses the [quicklook](https://github.com/samuel/go-quicklook) package. The file types are in
+`quicklook.json` and their handlers in `main.go`.
+
+```sh
+go test ./...
+go test . -update                 # rewrite the expected images
+goql render testdata/image.pcx    # save a preview without Quick Look
+goql install                      # build and install this copy
+```
+
+## License
+
+[MIT](LICENSE)
