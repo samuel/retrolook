@@ -24,21 +24,6 @@ jobs:
       - run: go test -race ./...
       - uses: golangci/golangci-lint-action@v10.0.0
 
-  # The quicklook package uses this app as a test case.
-  quicklook-main:
-    runs-on: macos-latest
-    env:
-      GOPROXY: direct
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version: stable
-      - run: go get samuelks.com/quicklook@main
-      - run: go mod tidy
-      - run: go test -race ./...
-      - run: go run samuelks.com/quicklook/cmd/goql build -identity -
-
   bundle:
     runs-on: macos-latest
     steps:
