@@ -12,7 +12,7 @@ RetroLook adds Quick Look previews and thumbnails for old graphics formats to Fi
 
 ## Installing
 
-RetroLook is built from source on your Mac. It needs macOS 13 or later, Go, and Xcode or its command line
+RetroLook is built from source on your Mac. It needs macOS 15 or later, Go, and Xcode or its command line
 tools:
 
 ```sh
