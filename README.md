@@ -27,6 +27,13 @@ goql upgrade RetroLook
 goql uninstall RetroLook
 ```
 
+Previews enlarge small images just enough to fill the window, with sharp pixels. To enlarge more, or not at
+all, choose `off`, `auto`, `2x`, `4x`, or `8x`:
+
+```sh
+goql settings RetroLook enlarge 4x
+```
+
 If a file doesn't show a preview, run `goql doctor FILE` in a copy of this repository.
 
 ## Developing

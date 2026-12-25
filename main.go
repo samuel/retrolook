@@ -16,5 +16,6 @@ func init() {
 }
 
 func main() {
+	quicklook.EnlargeImages(quicklook.EnlargeAuto)
 	quicklook.Main()
 }
