@@ -17,5 +17,6 @@ func init() {
 
 func main() {
 	quicklook.EnlargeImages(quicklook.EnlargeAuto)
+	quicklook.ImageBackground(quicklook.BackgroundCheckerboard)
 	quicklook.Main()
 }

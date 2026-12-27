@@ -46,11 +46,12 @@ func typeForFile(t *testing.T, name string) string {
 
 func TestSamples(t *testing.T) {
 	for name, title := range map[string]string{
-		"image.pcx":      "64×48 • 16 Color • image.pcx",
-		"image.psp":      "80×80 • 128 Color • image.psp",
-		"image.pspimage": "80×80 • 128 Color • image.pspimage",
-		"image.mac":      "576×720 • 2 Color • image.mac",
-		"image.ans":      "Test Image • image.ans • Example",
+		"image.pcx":       "64×48 • 16 Color • image.pcx",
+		"transparent.pcx": "64×48 • RGB • transparent.pcx",
+		"image.psp":       "80×80 • 128 Color • image.psp",
+		"image.pspimage":  "80×80 • 128 Color • image.pspimage",
+		"image.mac":       "576×720 • 2 Color • image.mac",
+		"image.ans":       "Test Image • image.ans • Example",
 	} {
 		t.Run(name, func(t *testing.T) {
 			path := filepath.Join("testdata", name)
