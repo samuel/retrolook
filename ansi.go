@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"image"
-	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -94,17 +93,4 @@ func ansiError(err error) error {
 		return fmt.Errorf("%w: %w", quicklook.ErrTooLarge, err)
 	}
 	return err
-}
-
-// contextReader stops rendering when the context is canceled.
-type contextReader struct {
-	ctx context.Context
-	r   io.ByteReader
-}
-
-func (r *contextReader) ReadByte() (byte, error) {
-	if err := r.ctx.Err(); err != nil {
-		return 0, err
-	}
-	return r.r.ReadByte()
 }

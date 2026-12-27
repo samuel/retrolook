@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "minimumOS": "15.0",
   "types": [
     {
@@ -71,6 +71,31 @@
         "public.data"
       ],
       "referenceURL": "https://en.wikipedia.org/wiki/ANSI_art",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
+      "id": "com.descolada.retrolook.ilbm",
+      "declare": "imported",
+      "description": "ILBM image",
+      "extensions": [
+        "iff",
+        "lbm",
+        "ilbm"
+      ],
+      "mimeTypes": [
+        "image/x-ilbm"
+      ],
+      "conformsTo": [
+        "public.image"
+      ],
+      "referenceURL": "https://en.wikipedia.org/wiki/ILBM",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
+      "id": "public.flc-animation",
+      "declare": "none",
       "preview": true,
       "thumbnail": true
     }

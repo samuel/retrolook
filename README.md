@@ -8,6 +8,10 @@ RetroLook adds Quick Look previews and thumbnails for old graphics formats to Fi
 | PaintShop Pro image | `.psp`, `.pspimage` |
 | MacPaint image | `.mac` |
 | ANSI art | `.ans`, `.ansi` |
+| ILBM image (Deluxe Paint) | `.iff`, `.lbm`, `.ilbm` |
+| FLIC animation (Autodesk Animator) | `.fli`, `.flc` |
+
+FLIC files may not have thumbnails, because macOS 27 uses its own thumbnails for video and doesn't support FLIC.
 
 ## Installing
 
@@ -41,6 +45,8 @@ goql settings RetroLook enlarge 4x   # change one
   `2x`, `4x`, or `8x` to enlarge more, or `off`.
 - `background`: transparent images are in front of a `checkerboard`. Choose `white`, `black`, or `none` to see
   the window behind them.
+
+The settings don't apply to FLIC animations, which are always enlarged to fill the window.
 
 ## Troubleshooting
 

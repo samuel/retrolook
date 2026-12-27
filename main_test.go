@@ -52,6 +52,9 @@ func TestSamples(t *testing.T) {
 		"image.pspimage":  "80×80 • 128 Color • image.pspimage",
 		"image.mac":       "576×720 • 2 Color • image.mac",
 		"image.ans":       "Test Image • image.ans • Example",
+		"ham8.iff":        "32×16 • RGB • ham8.iff",
+		"pbm.lbm":         "21×6 • 256 Color • pbm.lbm",
+		"mask.ilbm":       "24×8 • RGB • mask.ilbm",
 	} {
 		t.Run(name, func(t *testing.T) {
 			path := filepath.Join("testdata", name)
@@ -146,5 +149,16 @@ func TestANSICanceled(t *testing.T) {
 	cancel()
 	if _, _, err := renderANSI(ctx, "testdata/image.ans"); !errors.Is(err, context.Canceled) {
 		t.Errorf("got %v", err)
+	}
+}
+
+func TestILBMOtherData(t *testing.T) {
+	// IFF files can also have sound.
+	path := filepath.Join(t.TempDir(), "a.iff")
+	if err := os.WriteFile(path, []byte("FORM\x00\x00\x00\x108SVXBODY\x00\x00\x00\x04\x01\x02\x03\x04"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := quicklook.Render(t.Context(), path, typeForFile(t, path)); err == nil {
+		t.Error("expected an error for a file with sound")
 	}
 }

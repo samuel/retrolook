@@ -1,5 +1,11 @@
 samuelks.com/ansi v1.2.1 h1:LMV9TpIycVg2SCM+AW+0rp//qESUnPcy4uxaBuiZ2Xs=
 samuelks.com/ansi v1.2.1/go.mod h1:QfJgHZNOavBqSPcKK+K86GRgwbvyYkt4OA8M5q3aJrs=
+samuelks.com/flic v0.2.1 h1:SSKgtvGiizyk1RKflkb6z5DMjh1+OFJLI7Oa/qW9Lnc=
+samuelks.com/flic v0.2.1/go.mod h1:j64M0WM/YdYRTcUO4IcYwbqTTgfDgXthHJXnU8DRZjg=
+samuelks.com/gifopt v0.7.0 h1:LLGzltY1o/uJauM0X5Mpk1cNtl0lP/QPmWxKKaWA9SA=
+samuelks.com/gifopt v0.7.0/go.mod h1:AiEgJoOu//RqOVOzfK2sst+mUTQeTfH9YbXc0B56TuU=
+samuelks.com/ilbm v0.1.0 h1:JmU5cFMu07Gp1KL4CUzxE3IYMFEINMzhFdcPmUXSScU=
+samuelks.com/ilbm v0.1.0/go.mod h1:FGm2zy42iRrwV4Bf0HBimVBGzWIRtetMzasz/BRy7ns=
 samuelks.com/macpaint v1.1.0 h1:NQuQWlT6Y4mp8ecPRR7O+xrmTI7nDuiNKdjzMlXCjAM=
 samuelks.com/macpaint v1.1.0/go.mod h1:ZvXHcfFdDxrCtTd/9Z1mAdhWL1hVpICboa1vaZkfLUg=
 samuelks.com/pcx v1.1.0 h1:rYs92rGd4NIbmSs9WE0bQZYiKCsYp1/GpeRbmD/Y8Bs=
