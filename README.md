@@ -28,7 +28,7 @@ goql uninstall RetroLook
 ```
 
 Previews enlarge small images just enough to fill the window, with sharp pixels. To enlarge more, or not at
-all, choose `off`, `auto`, `2x`, `4x`, or `8x`:
+all, open RetroLook from `~/Applications`, or choose `off`, `auto`, `2x`, `4x`, or `8x` with `goql`:
 
 ```sh
 goql settings RetroLook enlarge 4x
