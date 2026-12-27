@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "minimumOS": "15.0",
   "types": [
     {
@@ -73,20 +73,6 @@
       "referenceURL": "https://en.wikipedia.org/wiki/ANSI_art",
       "preview": true,
       "thumbnail": true
-    },
-    {
-      "id": "com.descolada.retrolook.z80",
-      "declare": "imported",
-      "description": "Z80 assembly source",
-      "extensions": [
-        "z80",
-        "asm"
-      ],
-      "conformsTo": [
-        "public.assembly-source"
-      ],
-      "preview": false,
-      "thumbnail": false
     }
   ]
 }

@@ -8,7 +8,6 @@ RetroLook adds Quick Look previews and thumbnails for old graphics formats to Fi
 | PaintShop Pro image | `.psp`, `.pspimage` |
 | MacPaint image | `.mac` |
 | ANSI art | `.ans`, `.ansi` |
-| Z80 assembly source (shown as text by macOS) | `.z80`, `.asm` |
 
 ## Installing
 
