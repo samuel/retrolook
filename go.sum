@@ -1,3 +1,9 @@
+golang.org/x/image v0.49.0 h1:Qtqdy1fMtVp/Lg1555q6Xv/m6KmImY62ehi5b+qsbxI=
+golang.org/x/image v0.49.0/go.mod h1:Z/n6QWDp5NMaE+pq/cGnoSYXTDNMrrvXbw32qa2azgM=
+golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
+golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
 samuelks.com/ansi v1.2.1 h1:LMV9TpIycVg2SCM+AW+0rp//qESUnPcy4uxaBuiZ2Xs=
 samuelks.com/ansi v1.2.1/go.mod h1:QfJgHZNOavBqSPcKK+K86GRgwbvyYkt4OA8M5q3aJrs=
 samuelks.com/flic v0.2.1 h1:SSKgtvGiizyk1RKflkb6z5DMjh1+OFJLI7Oa/qW9Lnc=
@@ -14,3 +20,5 @@ samuelks.com/psp v0.0.0-20261224003637-6692d586732d h1:FQRoSrCutV6eVE1fFB97u8EmB
 samuelks.com/psp v0.0.0-20261224003637-6692d586732d/go.mod h1:7IcaZ7GimRRQkUm450adYZKwtVTIU73FYkjS55MRBHY=
 samuelks.com/quicklook v0.5.3 h1:dowROA/BAtcwHx9wluTch4q+6OUm6GkUwH+VPBL9lZ0=
 samuelks.com/quicklook v0.5.3/go.mod h1:c7DyDCUgBExlJyrcQon2fOxwIh5yrF0+F0L5Clx2AuM=
+samuelks.com/wmf v0.1.2 h1:1MnP/kDQ1pQ2XuM2JzHwPLvNoJPPeMTzWl+5Nz1OG5g=
+samuelks.com/wmf v0.1.2/go.mod h1:/6cXQ0zOvyH/bb2H60ecgALGSDIhyOovKGg15sLFGyQ=

@@ -28,7 +28,7 @@ func renderFLIC(t *testing.T, path string) (*quicklook.DataPreview, *gif.GIF) {
 	if dp.ContentType != quicklook.TypeHTML {
 		t.Errorf("content type = %q, want %q", dp.ContentType, quicklook.TypeHTML)
 	}
-	g, err := gif.DecodeAll(bytes.NewReader(dp.Attachments[flicAttachment].Data))
+	g, err := gif.DecodeAll(bytes.NewReader(dp.Attachments[pageImage].Data))
 	if err != nil {
 		t.Fatal(err)
 	}

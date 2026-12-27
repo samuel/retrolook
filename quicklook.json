@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "minimumOS": "15.0",
   "types": [
     {
@@ -90,6 +90,25 @@
         "public.image"
       ],
       "referenceURL": "https://en.wikipedia.org/wiki/ILBM",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
+      "id": "com.descolada.retrolook.wmf",
+      "declare": "imported",
+      "description": "Windows Metafile",
+      "extensions": [
+        "wmf",
+        "wmz"
+      ],
+      "mimeTypes": [
+        "image/wmf",
+        "image/x-wmf"
+      ],
+      "conformsTo": [
+        "public.image"
+      ],
+      "referenceURL": "https://en.wikipedia.org/wiki/Windows_Metafile",
       "preview": true,
       "thumbnail": true
     },

@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bufio"
 	"bytes"
 	"context"
 	"errors"
@@ -29,21 +28,6 @@ const (
 	minGIFDelay = 2
 	// Small animations are enlarged to about this size.
 	minFLICPreviewWidth, minFLICPreviewHeight = 360, 180
-
-	flicAttachment = "animation"
-	// flicHTML shows the GIF in a page because Quick Look only shows the first frame of a GIF by itself.
-	flicHTML = `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<style>
-html, body { margin: 0; height: 100%; overflow: hidden; }
-img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-</style>
-</head>
-<body><img src="cid:` + flicAttachment + `" alt=""></body>
-</html>
-`
 )
 
 // previewFLIC shows the animation as a GIF. A damaged or very long file shows the frames that could be rendered.
@@ -61,7 +45,7 @@ func previewFLIC(ctx context.Context, req *quicklook.Request) (quicklook.Preview
 	if _, err := f.Seek(0, io.SeekStart); err != nil {
 		return nil, err
 	}
-	r := &contextReader{ctx: ctx, r: bufio.NewReader(f)}
+	r := newContextReader(ctx, f)
 	g, err := flic.RenderGIF(r, &flic.Options{Resync: true, MaxPixels: maxFLICPixels})
 	if ctx.Err() != nil {
 		return nil, ctx.Err()
@@ -84,16 +68,11 @@ func previewFLIC(ctx context.Context, req *quicklook.Request) (quicklook.Preview
 		return nil, err
 	}
 	scale := max(1, min((minFLICPreviewWidth+width-1)/width, (minFLICPreviewHeight+height-1)/height))
-	return &quicklook.DataPreview{
-		Title:       fmt.Sprintf("%d×%d • %d Frames • %s", width, height, frames, filepath.Base(req.Path)),
-		ContentType: quicklook.TypeHTML,
-		Data:        []byte(flicHTML),
-		Width:       width * scale,
-		Height:      height * scale,
-		Attachments: map[string]quicklook.Attachment{
-			flicAttachment: {ContentType: "com.compuserve.gif", Data: buf.Bytes()},
-		},
-	}, nil
+	// Quick Look only shows the first frame of a GIF by itself.
+	a := quicklook.Attachment{ContentType: "com.compuserve.gif", Data: buf.Bytes()}
+	p := imagePage(a, "image-rendering: pixelated;", width*scale, height*scale)
+	p.Title = fmt.Sprintf("%d×%d • %d Frames • %s", width, height, frames, filepath.Base(req.Path))
+	return p, nil
 }
 
 // thumbnailFLIC returns the first frame that isn't a single color, since many animations fade in.
@@ -135,7 +114,7 @@ func thumbnailFLIC(ctx context.Context, req *quicklook.ThumbnailRequest) (image.
 
 // newFLICDecoder reads the header of a file and checks the size of the image.
 func newFLICDecoder(ctx context.Context, f *os.File) (*flic.Decoder, error) {
-	d, err := flic.NewDecoder(&contextReader{ctx: ctx, r: bufio.NewReader(f)}, &flic.Options{Resync: true})
+	d, err := flic.NewDecoder(newContextReader(ctx, f), &flic.Options{Resync: true})
 	if err != nil {
 		return nil, err
 	}

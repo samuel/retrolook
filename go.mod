@@ -1,6 +1,6 @@
 module samuelks.com/retrolook
 
-go 1.26.0
+go 1.27.0
 
 require (
 	samuelks.com/ansi v1.2.1
@@ -11,4 +11,10 @@ require (
 	samuelks.com/pcx v1.1.0
 	samuelks.com/psp v0.0.0-20261224003637-6692d586732d
 	samuelks.com/quicklook v0.5.3
+	samuelks.com/wmf v0.1.2
+)
+
+require (
+	golang.org/x/image v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )

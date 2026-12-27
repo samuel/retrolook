@@ -9,6 +9,7 @@ RetroLook adds Quick Look previews and thumbnails for old graphics formats to Fi
 | MacPaint image | `.mac` |
 | ANSI art | `.ans`, `.ansi` |
 | ILBM image (Deluxe Paint) | `.iff`, `.lbm`, `.ilbm` |
+| Windows Metafile (clip art) | `.wmf`, `.wmz` |
 | FLIC animation (Autodesk Animator) | `.fli`, `.flc` |
 
 FLIC files may not have thumbnails, because macOS 27 uses its own thumbnails for video and doesn't support FLIC.
@@ -46,7 +47,8 @@ goql settings RetroLook enlarge 4x   # change one
 - `background`: transparent images are in front of a `checkerboard`. Choose `white`, `black`, or `none` to see
   the window behind them.
 
-The settings don't apply to FLIC animations, which are always enlarged to fill the window.
+The settings don't apply to FLIC animations and Windows Metafiles, which always fill the window. Metafiles have a white
+background.
 
 ## Troubleshooting
 

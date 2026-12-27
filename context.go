@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"io"
 )
@@ -12,6 +13,10 @@ type contextReader struct {
 		io.Reader
 		io.ByteReader
 	}
+}
+
+func newContextReader(ctx context.Context, r io.Reader) *contextReader {
+	return &contextReader{ctx: ctx, r: bufio.NewReader(r)}
 }
 
 func (r *contextReader) Read(p []byte) (int, error) {
