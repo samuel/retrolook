@@ -20,6 +20,8 @@ go install samuelks.com/quicklook/cmd/goql@latest
 goql install samuelks.com/retrolook
 ```
 
+If the shell can't find `goql`, add Go's directory for programs to your `PATH`, which is usually `~/go/bin`.
+
 To update or remove it:
 
 ```sh
