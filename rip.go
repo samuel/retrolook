@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"context"
-	"errors"
 	"fmt"
 	"image"
 	"log/slog"
@@ -59,44 +58,9 @@ func renderRIP(ctx context.Context, path string) (image.Image, *ansi.SAUCE, erro
 		return nil, nil, err
 	}
 	sauce, content := ansi.ParseSAUCE(b)
-	m, err := drawRIP(ctx, content)
+	m, err := ripscrip.Render(ctx, bytes.NewReader(content), ripscrip.WithLenient(true), ripscrip.WithLogger(slog.Default()))
 	if err != nil {
 		return nil, nil, err
 	}
 	return ripscrip.Stretch(m, ripScale*ripscrip.EGAWidth), sauce, nil
-}
-
-func drawRIP(ctx context.Context, content []byte) (*image.Paletted, error) {
-	p := ripscrip.NewParser(bytes.NewReader(content))
-	r := ripscrip.NewRenderer(ripscrip.WithLogger(slog.Default()))
-	var found bool
-	for p.Next() {
-		if err := ctx.Err(); err != nil {
-			return nil, err
-		}
-		cmd, err := p.Command()
-		if _, ok := errors.AsType[ripscrip.SyntaxError](err); ok {
-			continue
-		}
-		if err != nil {
-			return nil, err
-		}
-		switch cmd.(type) {
-		case *ripscrip.UnknownCommand, *ripscrip.RawText:
-			continue
-		}
-		if err := r.ExecuteCommand(cmd); errors.Is(err, ripscrip.ErrNoMore) {
-			break
-		} else if err != nil {
-			return nil, err
-		}
-		found = true
-	}
-	if err := p.Err(); err != nil {
-		return nil, err
-	}
-	if !found {
-		return nil, errors.New("file has no RIPscrip commands")
-	}
-	return r.Image(), nil
 }
