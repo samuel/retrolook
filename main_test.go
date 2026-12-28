@@ -14,6 +14,7 @@ import (
 	"strings"
 	"testing"
 
+	"samuelks.com/ansi"
 	"samuelks.com/quicklook"
 )
 
@@ -52,6 +53,7 @@ func TestSamples(t *testing.T) {
 		"image.pspimage":  "80×80 • 128 Color • image.pspimage",
 		"image.mac":       "576×720 • 2 Color • image.mac",
 		"image.ans":       "Test Image • image.ans • Example",
+		"image.xb":        "Test Image • image.xb • Example",
 		"ham8.iff":        "32×16 • RGB • ham8.iff",
 		"pbm.lbm":         "21×6 • 256 Color • pbm.lbm",
 		"mask.ilbm":       "24×8 • RGB • mask.ilbm",
@@ -149,6 +151,54 @@ func TestANSICanceled(t *testing.T) {
 	cancel()
 	if _, _, err := renderANSI(ctx, "testdata/image.ans"); !errors.Is(err, context.Canceled) {
 		t.Errorf("got %v", err)
+	}
+}
+
+// sauceRecord returns a record without a title.
+func sauceRecord(dataType, fileType byte) string {
+	record := make([]byte, 128)
+	copy(record, "SAUCE00")
+	record[94], record[95] = dataType, fileType
+	return string(record)
+}
+
+func TestBinaryText(t *testing.T) {
+	// 20 columns and 2 rows of a full block in blue and red.
+	cells := strings.Repeat("\xdb\x01", 20) + strings.Repeat("\xdb\x04", 20)
+	p, err := renderText(t, cells+"\x1a"+sauceRecord(5, 10))
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := p.(*quicklook.ImagePreview).Image
+	if want := image.Pt(160, 32); m.Bounds().Size() != want {
+		t.Fatalf("size = %v, want %v", m.Bounds().Size(), want)
+	}
+	for y, want := range map[int]color.RGBA{0: {0, 0, 170, 255}, 31: {170, 0, 0, 255}} {
+		if got := color.RGBAModel.Convert(m.At(159, y)); got != want {
+			t.Errorf("row %d = %v, want %v", y, got, want)
+		}
+	}
+}
+
+func TestXBinErrors(t *testing.T) {
+	const magic = "XBIN\x1a"
+	for name, tt := range map[string]struct {
+		content string
+		want    error // nil if any will do
+	}{
+		"no header":    {magic, nil},
+		"no cells":     {magic + "\x00\x00\x00\x00\x10\x00", nil},
+		"no font":      {magic + "\x01\x00\x01\x00\x10\x02", nil},
+		"bitmap":       {"BM\x1a" + sauceRecord(2, 0), ansi.ErrUnsupportedFormat},
+		"large width":  {magic + "\xff\xff\x01\x00\x10\x00", quicklook.ErrTooLarge},
+		"large height": {magic + "\x01\x00\xff\xff\x10\x00", quicklook.ErrTooLarge},
+	} {
+		t.Run(name, func(t *testing.T) {
+			_, err := renderText(t, tt.content)
+			if err == nil || tt.want != nil && !errors.Is(err, tt.want) {
+				t.Errorf("got %v, want %v", err, tt.want)
+			}
+		})
 	}
 }
 

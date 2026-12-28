@@ -49,6 +49,8 @@ func sauceTitle(sauce *ansi.SAUCE, path string) string {
 	return strings.Join(parts, " • ")
 }
 
+// renderANSI draws ANSI art, an XBin file, or a BinaryText file. It goes by the content instead of
+// the extension.
 func renderANSI(ctx context.Context, path string) (*image.Paletted, *ansi.SAUCE, error) {
 	fi, err := os.Stat(path)
 	if err != nil {
@@ -61,19 +63,15 @@ func renderANSI(ctx context.Context, path string) (*image.Paletted, *ansi.SAUCE,
 	if err != nil {
 		return nil, nil, err
 	}
-	sauce, content := ansi.ParseSAUCE(b)
-	if !sauce.IsText() {
-		return nil, nil, ansi.ErrUnsupportedFormat
-	}
-	r := &contextReader{ctx: ctx, r: bytes.NewReader(content)}
-	cells, err := ansi.RenderReader(r, sauce.Apply(ansi.RendererConfig{ScreenWidth: 80}))
+	art, err := parseANSI(ctx, b)
 	if err != nil {
 		return nil, nil, ansiError(err)
 	}
+	cells := art.Image
 	if cells.Width == 0 || cells.Height == 0 {
 		return nil, nil, errors.New("file has no text")
 	}
-	opts := sauce.ApplyImage(ansi.RenderImageOptions{Font: ansi.Font8x16})
+	opts := art.ImageOptions(ansi.RenderImageOptions{Font: ansi.Font8x16})
 	cellWidth := 8
 	if opts.NineBit {
 		cellWidth = 9
@@ -85,7 +83,23 @@ func renderANSI(ctx context.Context, path string) (*image.Paletted, *ansi.SAUCE,
 	if err != nil {
 		return nil, nil, ansiError(err)
 	}
-	return img, sauce, nil
+	return img, art.SAUCE, nil
+}
+
+// parseANSI is like ansi.RenderBytes, but stops when the context is canceled.
+func parseANSI(ctx context.Context, b []byte) (*ansi.Art, error) {
+	cfg := ansi.RendererConfig{ScreenWidth: 80}
+	sauce, content := ansi.ParseSAUCE(b)
+	// The time to decode the other formats only depends on the size of the image, which is limited.
+	if ansi.IsXBin(content) || !sauce.IsText() {
+		return ansi.RenderBytes(b, cfg)
+	}
+	r := &contextReader{ctx: ctx, r: bytes.NewReader(content)}
+	cells, err := ansi.RenderReader(r, sauce.Apply(cfg))
+	if err != nil {
+		return nil, err
+	}
+	return &ansi.Art{Image: cells, SAUCE: sauce}, nil
 }
 
 func ansiError(err error) error {

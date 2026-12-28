@@ -14,6 +14,7 @@ func init() {
 	quicklook.Handle("com.descolada.retrolook.paintshoppro", quicklook.ImageHandler(psp.Decode, psp.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.macpaint", quicklook.ImageHandler(macpaint.Decode, macpaint.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.ansi", quicklook.Handler{Preview: previewANSI, Thumbnail: thumbnailANSI})
+	quicklook.Handle("com.descolada.retrolook.xbin", quicklook.Handler{Preview: previewANSI, Thumbnail: thumbnailANSI})
 	quicklook.Handle("public.flc-animation", quicklook.Handler{Preview: previewFLIC, Thumbnail: thumbnailFLIC})
 	quicklook.Handle("com.descolada.retrolook.ilbm", quicklook.ImageHandler(ilbm.Decode, ilbm.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.wmf", quicklook.Handler{Preview: previewWMF, Thumbnail: thumbnailWMF})

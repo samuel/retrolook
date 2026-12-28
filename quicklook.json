@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "minimumOS": "15.0",
   "types": [
     {
@@ -71,6 +71,20 @@
         "public.data"
       ],
       "referenceURL": "https://en.wikipedia.org/wiki/ANSI_art",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
+      "id": "com.descolada.retrolook.xbin",
+      "declare": "imported",
+      "description": "XBin art",
+      "extensions": [
+        "xb"
+      ],
+      "conformsTo": [
+        "public.image"
+      ],
+      "referenceURL": "https://en.wikipedia.org/wiki/XBIN",
       "preview": true,
       "thumbnail": true
     },

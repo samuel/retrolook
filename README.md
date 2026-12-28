@@ -8,6 +8,7 @@ RetroLook adds Quick Look previews and thumbnails for old graphics formats to Fi
 | PaintShop Pro image | `.psp`, `.pspimage` |
 | MacPaint image | `.mac` |
 | ANSI art | `.ans`, `.ansi` |
+| XBin art (text art with its own font and colors) | `.xb` |
 | RIPscrip drawing (BBS graphics) | `.rip` |
 | ILBM image (Deluxe Paint) | `.iff`, `.lbm`, `.ilbm` |
 | Windows Metafile (clip art) | `.wmf`, `.wmz` |

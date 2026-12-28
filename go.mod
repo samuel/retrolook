@@ -3,7 +3,7 @@ module samuelks.com/retrolook
 go 1.27.0
 
 require (
-	samuelks.com/ansi v1.2.1
+	samuelks.com/ansi v1.3.1
 	samuelks.com/flic v0.2.1
 	samuelks.com/gifopt v0.7.0
 	samuelks.com/ilbm v0.1.0
