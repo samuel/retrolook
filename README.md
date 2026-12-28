@@ -41,7 +41,8 @@ RetroLook also opens these files itself, and can zoom in on them. Use "Open With
 `~/Applications` and drop a file on its window.
 
 This is the way to see BinaryText art (`.bin`). It has no Quick Look previews, because many other kinds of files are
-named `.bin`. RetroLook recognizes the files that have a SAUCE record. Others can't be shown.
+named `.bin`. RetroLook recognizes the files that have a SAUCE record. For others, choose "BinaryText art" at the top
+of the window. If the art looks slanted or scrambled, change "BinaryText width" there too.
 
 ## Settings
 
@@ -54,11 +55,13 @@ goql settings RetroLook enlarge 4x   # change one
 
 - `enlarge`: previews enlarge small images with sharp pixels, just enough to fill the window (`auto`). Choose
   `2x`, `4x`, or `8x` to enlarge more, or `off`.
+- `binarytext-width`: the number of columns that BinaryText art without a SAUCE record opens with, from `40` to
+  `320`. The usual width is `160`. You can choose another one for a file in its window.
 - `background`: transparent images are in front of a `checkerboard`. Choose `white`, `black`, or `none` to see
   the window behind them.
 
-The `enlarge` setting only applies to Quick Look. The settings don't apply to FLIC animations, RIPscrip drawings, and Windows Metafiles, which always fill the window.
-Metafiles have a white background. RIPscrip drawings are stretched so that circles are round.
+The `enlarge` setting only applies to Quick Look. The settings don't apply to FLIC animations, RIPscrip drawings, and
+Windows Metafiles, which always fill the window. Metafiles have a white background. RIPscrip drawings are stretched so that circles are round.
 
 ## Troubleshooting
 

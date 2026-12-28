@@ -149,7 +149,7 @@ func TestANSITooLarge(t *testing.T) {
 func TestANSICanceled(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel()
-	if _, _, err := renderANSI(ctx, "testdata/image.ans"); !errors.Is(err, context.Canceled) {
+	if _, _, err := renderANSI(ctx, "testdata/image.ans", parseANSI); !errors.Is(err, context.Canceled) {
 		t.Errorf("got %v", err)
 	}
 }
@@ -160,6 +160,38 @@ func sauceRecord(dataType, fileType byte) string {
 	copy(record, "SAUCE00")
 	record[94], record[95] = dataType, fileType
 	return string(record)
+}
+
+func TestBinaryTextWidth(t *testing.T) {
+	const cells = 320
+	content := strings.Repeat("\xdb\x01", cells)
+	for _, tc := range []struct {
+		name, content, width string // the default if width is empty
+		want                 image.Point
+	}{
+		{"default", content, "", image.Pt(160*8, 2*16)},
+		{"chosen", content, "80", image.Pt(80*8, 4*16)},
+		{"incomplete row", content, "180", image.Pt(180*8, 2*16)},
+		{"record", content + "\x1a" + sauceRecord(5, 20), "80", image.Pt(40*8, 8*16)},
+		{"record of another format", content + "\x1a" + sauceRecord(1, 1), "80", image.Pt(80*8, 4*16)},
+	} {
+		path := filepath.Join(t.TempDir(), "art.bin")
+		if err := os.WriteFile(path, []byte(tc.content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		ctx := t.Context()
+		if tc.width != "" {
+			ctx = binaryTextWidth.With(ctx, tc.width)
+		}
+		p, err := quicklook.Render(ctx, path, "com.descolada.retrolook.binarytext")
+		if err != nil {
+			t.Errorf("%s: %v", tc.name, err)
+			continue
+		}
+		if got := p.(*quicklook.ImagePreview).Image.Bounds().Size(); got != tc.want {
+			t.Errorf("%s: size = %v, want %v", tc.name, got, tc.want)
+		}
+	}
 }
 
 func TestMatch(t *testing.T) {

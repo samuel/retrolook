@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "minimumOS": "15.0",
   "types": [
     {
@@ -74,6 +74,19 @@
       "preview": true,
       "thumbnail": true,
       "open": true
+    },
+    {
+      "id": "com.descolada.retrolook.binarytext",
+      "declare": "imported",
+      "description": "BinaryText art",
+      "mimeTypes": [
+        "application/x-binarytext"
+      ],
+      "conformsTo": [
+        "public.data"
+      ],
+      "preview": false,
+      "thumbnail": false
     },
     {
       "id": "com.descolada.retrolook.xbin",
