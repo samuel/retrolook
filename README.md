@@ -49,7 +49,7 @@ goql settings RetroLook enlarge 4x   # change one
   the window behind them.
 
 The settings don't apply to FLIC animations, RIPscrip drawings, and Windows Metafiles, which always fill the window.
-Metafiles have a white background. RIPscrip drawings are stretched to the shape of the screens they were made for.
+Metafiles have a white background. RIPscrip drawings are stretched so that circles are round.
 
 ## Troubleshooting
 

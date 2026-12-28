@@ -17,8 +17,8 @@ import (
 const (
 	// maxRIPFileSize is much more than drawings need. They were made to be sent by modem.
 	maxRIPFileSize = 1 << 20
-	// The size of the preview, which has the shape of the EGA screens that the files were made for.
-	ripWidth, ripHeight = ripscrip.EGAWidth, ripscrip.EGAWidth * 3 / 4
+	// ripScale is how much wider the image is than the preview, so that it's sharp on Retina displays.
+	ripScale = 2
 )
 
 func previewRIP(ctx context.Context, req *quicklook.Request) (quicklook.Preview, error) {
@@ -30,7 +30,7 @@ func previewRIP(ctx context.Context, req *quicklook.Request) (quicklook.Preview,
 	if err != nil {
 		return nil, err
 	}
-	p := imagePage(a, "", ripWidth, ripHeight)
+	p := imagePage(a, "", m.Bounds().Dx()/ripScale, m.Bounds().Dy()/ripScale)
 	p.Title = sauceTitle(sauce, req.Path)
 	return p, nil
 }
@@ -40,7 +40,7 @@ func thumbnailRIP(ctx context.Context, req *quicklook.ThumbnailRequest) (image.I
 	return m, err
 }
 
-// renderRIP draws a file at twice the size of the preview. It skips commands that are malformed or that need other
+// renderRIP draws a file at ripScale times the size of the preview. It skips commands that are malformed or that need other
 // files, such as icons.
 func renderRIP(ctx context.Context, path string) (image.Image, *ansi.SAUCE, error) {
 	fi, err := os.Stat(path)
@@ -54,7 +54,8 @@ func renderRIP(ctx context.Context, path string) (image.Image, *ansi.SAUCE, erro
 	if err != nil {
 		return nil, nil, err
 	}
-	if err := quicklook.CheckImageSize(ctx, 2*ripWidth, 2*ripHeight); err != nil {
+	// The result is less high than wide.
+	if err := quicklook.CheckImageSize(ctx, ripScale*ripscrip.EGAWidth, ripScale*ripscrip.EGAWidth); err != nil {
 		return nil, nil, err
 	}
 	sauce, content := ansi.ParseSAUCE(b)
@@ -62,7 +63,7 @@ func renderRIP(ctx context.Context, path string) (image.Image, *ansi.SAUCE, erro
 	if err != nil {
 		return nil, nil, err
 	}
-	return ripscrip.Stretch(m, 2*ripWidth), sauce, nil
+	return ripscrip.Stretch(m, ripScale*ripscrip.EGAWidth), sauce, nil
 }
 
 func drawRIP(ctx context.Context, content []byte) (*image.Paletted, error) {

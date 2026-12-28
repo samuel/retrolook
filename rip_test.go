@@ -34,8 +34,8 @@ func renderRIPPage(t *testing.T, path string) (string, image.Image) {
 		t.Fatal(err)
 	}
 	dp := p.(*quicklook.DataPreview)
-	if dp.Width != 640 || dp.Height != 480 {
-		t.Errorf("size = %dx%d, want 640x480", dp.Width, dp.Height)
+	if dp.Width != 640 || dp.Height != 453 {
+		t.Errorf("size = %dx%d, want 640x453", dp.Width, dp.Height)
 	}
 	m, err := png.Decode(bytes.NewReader(dp.Attachments[pageImage].Data))
 	if err != nil {
@@ -56,8 +56,8 @@ func TestRIP(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if b := thumb.Bounds(); b.Dx()*3 != b.Dy()*4 {
-		t.Errorf("thumbnail size = %v, want a shape of 4:3", b.Size())
+	if b := thumb.Bounds(); b.Dy() != (b.Dx()*906+1279)/1280 {
+		t.Errorf("thumbnail size = %v, want the shape of 1280x906", b.Size())
 	}
 }
 
@@ -76,7 +76,7 @@ func TestRIPSauce(t *testing.T) {
 func TestRIPMalformed(t *testing.T) {
 	// The second command has invalid numbers and the third doesn't exist.
 	_, m := renderRIPPage(t, writeRIP(t, "!|S010F|L??|G00|B0000HR9P\r\n"))
-	if got, want := color.RGBAModel.Convert(m.At(640, 480)), (color.RGBA{255, 255, 255, 255}); got != want {
+	if got, want := color.RGBAModel.Convert(m.At(640, 453)), (color.RGBA{255, 255, 255, 255}); got != want {
 		t.Errorf("color = %v, want %v", got, want)
 	}
 }

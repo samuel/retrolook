@@ -20,7 +20,7 @@ samuelks.com/psp v0.0.0-20261224003637-6692d586732d h1:FQRoSrCutV6eVE1fFB97u8EmB
 samuelks.com/psp v0.0.0-20261224003637-6692d586732d/go.mod h1:7IcaZ7GimRRQkUm450adYZKwtVTIU73FYkjS55MRBHY=
 samuelks.com/quicklook v0.5.3 h1:dowROA/BAtcwHx9wluTch4q+6OUm6GkUwH+VPBL9lZ0=
 samuelks.com/quicklook v0.5.3/go.mod h1:c7DyDCUgBExlJyrcQon2fOxwIh5yrF0+F0L5Clx2AuM=
-samuelks.com/ripscrip v0.2.0 h1:nmdUQXxThCMZn7nyvqHj29Y/QRd48/v0kKnNFotVvHY=
-samuelks.com/ripscrip v0.2.0/go.mod h1:k94DjNL0d95CKia/hvNpcV2wgpz1IGuwUmP+0MNjqzw=
+samuelks.com/ripscrip v0.3.0 h1:lzf2s448lS+504okmT8COb7ygKbCekwvqhbAJb+0ZdM=
+samuelks.com/ripscrip v0.3.0/go.mod h1:k94DjNL0d95CKia/hvNpcV2wgpz1IGuwUmP+0MNjqzw=
 samuelks.com/wmf v0.1.2 h1:1MnP/kDQ1pQ2XuM2JzHwPLvNoJPPeMTzWl+5Nz1OG5g=
 samuelks.com/wmf v0.1.2/go.mod h1:/6cXQ0zOvyH/bb2H60ecgALGSDIhyOovKGg15sLFGyQ=
