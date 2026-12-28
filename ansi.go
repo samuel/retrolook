@@ -21,7 +21,7 @@ func previewANSI(ctx context.Context, req *quicklook.Request) (quicklook.Preview
 	if err != nil {
 		return nil, err
 	}
-	return &quicklook.ImagePreview{Title: ansiTitle(sauce, req.Path), Image: img}, nil
+	return &quicklook.ImagePreview{Title: sauceTitle(sauce, req.Path), Image: img}, nil
 }
 
 // thumbnailANSI shows the top of the image because many are too tall to recognize when they're
@@ -36,7 +36,7 @@ func thumbnailANSI(ctx context.Context, req *quicklook.ThumbnailRequest) (image.
 	return img.SubImage(b), nil
 }
 
-func ansiTitle(sauce *ansi.SAUCE, path string) string {
+func sauceTitle(sauce *ansi.SAUCE, path string) string {
 	parts := []string{filepath.Base(path)}
 	if sauce != nil {
 		if sauce.Title != "" {

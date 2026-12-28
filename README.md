@@ -8,6 +8,7 @@ RetroLook adds Quick Look previews and thumbnails for old graphics formats to Fi
 | PaintShop Pro image | `.psp`, `.pspimage` |
 | MacPaint image | `.mac` |
 | ANSI art | `.ans`, `.ansi` |
+| RIPscrip drawing (BBS graphics) | `.rip` |
 | ILBM image (Deluxe Paint) | `.iff`, `.lbm`, `.ilbm` |
 | Windows Metafile (clip art) | `.wmf`, `.wmz` |
 | FLIC animation (Autodesk Animator) | `.fli`, `.flc` |
@@ -47,8 +48,8 @@ goql settings RetroLook enlarge 4x   # change one
 - `background`: transparent images are in front of a `checkerboard`. Choose `white`, `black`, or `none` to see
   the window behind them.
 
-The settings don't apply to FLIC animations and Windows Metafiles, which always fill the window. Metafiles have a white
-background.
+The settings don't apply to FLIC animations, RIPscrip drawings, and Windows Metafiles, which always fill the window.
+Metafiles have a white background. RIPscrip drawings are stretched to the shape of the screens they were made for.
 
 ## Troubleshooting
 
