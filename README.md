@@ -35,6 +35,14 @@ goql upgrade RetroLook
 goql uninstall RetroLook
 ```
 
+## Opening files
+
+RetroLook also opens these files itself, and can zoom in on them. Use "Open With" in Finder, or open RetroLook from
+`~/Applications` and drop a file on its window.
+
+This is the way to see BinaryText art (`.bin`). It has no Quick Look previews, because many other kinds of files are
+named `.bin`. RetroLook recognizes the files that have a SAUCE record. Others can't be shown.
+
 ## Settings
 
 To change how previews look, open RetroLook from `~/Applications`, or use `goql`:
@@ -49,7 +57,7 @@ goql settings RetroLook enlarge 4x   # change one
 - `background`: transparent images are in front of a `checkerboard`. Choose `white`, `black`, or `none` to see
   the window behind them.
 
-The settings don't apply to FLIC animations, RIPscrip drawings, and Windows Metafiles, which always fill the window.
+The `enlarge` setting only applies to Quick Look. The settings don't apply to FLIC animations, RIPscrip drawings, and Windows Metafiles, which always fill the window.
 Metafiles have a white background. RIPscrip drawings are stretched so that circles are round.
 
 ## Troubleshooting

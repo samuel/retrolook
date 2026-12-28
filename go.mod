@@ -10,7 +10,7 @@ require (
 	samuelks.com/macpaint v1.1.0
 	samuelks.com/pcx v1.1.0
 	samuelks.com/psp v0.0.0-20261224003637-6692d586732d
-	samuelks.com/quicklook v0.5.3
+	samuelks.com/quicklook v0.6.0
 	samuelks.com/ripscrip v0.3.0
 	samuelks.com/wmf v0.1.2
 )

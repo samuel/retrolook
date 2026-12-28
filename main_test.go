@@ -162,6 +162,34 @@ func sauceRecord(dataType, fileType byte) string {
 	return string(record)
 }
 
+func TestMatch(t *testing.T) {
+	xbin, err := os.ReadFile("testdata/image.xb")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		name, content      string
+		binaryText, isXBin bool
+	}{
+		{"BinaryText", "\xdb\x01\x1a" + sauceRecord(5, 1), true, false},
+		{"BinaryText without a record", "\xdb\x01", false, false},
+		{"ANSI", "text\x1a" + sauceRecord(1, 1), false, false},
+		{"XBin", string(xbin), false, true},
+		{"empty", "", false, false},
+	} {
+		req := &quicklook.Request{Path: filepath.Join(t.TempDir(), "file.bin")}
+		if err := os.WriteFile(req.Path, []byte(tc.content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if got := matchBinaryText(t.Context(), req); got != tc.binaryText {
+			t.Errorf("%s: matchBinaryText = %t", tc.name, got)
+		}
+		if got := matchXBin(t.Context(), req); got != tc.isXBin {
+			t.Errorf("%s: matchXBin = %t", tc.name, got)
+		}
+	}
+}
+
 func TestBinaryText(t *testing.T) {
 	// 20 columns and 2 rows of a full block in blue and red.
 	cells := strings.Repeat("\xdb\x01", 20) + strings.Repeat("\xdb\x04", 20)

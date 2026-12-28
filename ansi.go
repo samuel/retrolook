@@ -108,3 +108,18 @@ func ansiError(err error) error {
 	}
 	return err
 }
+
+// matchBinaryText recognizes BinaryText files, which are usually named .bin. Only a SAUCE record identifies them.
+func matchBinaryText(_ context.Context, req *quicklook.Request) bool {
+	b, err := os.ReadFile(req.Path)
+	if err != nil {
+		return false
+	}
+	sauce, _ := ansi.ParseSAUCE(b)
+	return sauce.IsBinaryText()
+}
+
+func matchXBin(_ context.Context, req *quicklook.Request) bool {
+	b, err := os.ReadFile(req.Path)
+	return err == nil && ansi.IsXBin(b)
+}

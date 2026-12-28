@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "minimumOS": "15.0",
   "types": [
     {
@@ -72,7 +72,8 @@
       ],
       "referenceURL": "https://en.wikipedia.org/wiki/ANSI_art",
       "preview": true,
-      "thumbnail": true
+      "thumbnail": true,
+      "open": true
     },
     {
       "id": "com.descolada.retrolook.xbin",
@@ -145,6 +146,13 @@
       "declare": "none",
       "preview": true,
       "thumbnail": true
+    },
+    {
+      "id": "com.apple.macbinary-archive",
+      "declare": "none",
+      "preview": false,
+      "thumbnail": false,
+      "open": true
     }
   ]
 }
