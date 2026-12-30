@@ -1,6 +1,6 @@
 # RetroLook
 
-RetroLook adds Quick Look previews and thumbnails for old graphics formats to Finder on macOS:
+RetroLook adds Quick Look previews and thumbnails for old graphics and sound formats to Finder on macOS:
 
 | Format         | Extensions |
 | -------------- | ---------- |
@@ -13,8 +13,12 @@ RetroLook adds Quick Look previews and thumbnails for old graphics formats to Fi
 | ILBM image (Deluxe Paint) | `.iff`, `.lbm`, `.ilbm` |
 | Windows Metafile (clip art) | `.wmf`, `.wmz` |
 | FLIC animation (Autodesk Animator) | `.fli`, `.flc` |
+| Creative Voice sound (Sound Blaster) | `.voc` |
 
 FLIC files may not have thumbnails, because macOS 27 uses its own thumbnails for video and doesn't support FLIC.
+
+Sounds play in Quick Look with the usual controls, but don't have thumbnails. Sections of a Creative Voice file that
+repeat play once.
 
 ## Installing
 
@@ -37,7 +41,7 @@ goql uninstall RetroLook
 
 ## Opening files
 
-RetroLook also opens these files itself, and can zoom in on them. Use "Open With" in Finder, or open RetroLook from
+RetroLook also opens these files itself, and can zoom in on images. Use "Open With" in Finder, or open RetroLook from
 `~/Applications` and drop a file on its window.
 
 This is the way to see BinaryText art (`.bin`). It has no Quick Look previews, because many other kinds of files are
@@ -60,8 +64,8 @@ goql settings RetroLook enlarge 4x   # change one
 - `background`: transparent images are in front of a `checkerboard`. Choose `white`, `black`, or `none` to see
   the window behind them.
 
-The `enlarge` setting only applies to Quick Look. The settings don't apply to FLIC animations, RIPscrip drawings, and
-Windows Metafiles, which always fill the window. Metafiles have a white background. RIPscrip drawings are stretched so that circles are round.
+The `enlarge` setting only applies to Quick Look. The settings don't apply to sounds, or to FLIC animations, RIPscrip
+drawings, and Windows Metafiles, which always fill the window. Metafiles have a white background. RIPscrip drawings are stretched so that circles are round.
 
 ## Troubleshooting
 

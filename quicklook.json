@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "minimumOS": "15.0",
   "types": [
     {
@@ -153,6 +153,31 @@
       "referenceURL": "https://en.wikipedia.org/wiki/Remote_Imaging_Protocol",
       "preview": true,
       "thumbnail": true
+    },
+    {
+      "id": "com.descolada.retrolook.voc",
+      "declare": "imported",
+      "description": "Creative Voice audio",
+      "extensions": [
+        "voc"
+      ],
+      "mimeTypes": [
+        "audio/x-voc"
+      ],
+      "conformsTo": [
+        "public.audio"
+      ],
+      "referenceURL": "https://en.wikipedia.org/wiki/Creative_Voice_File",
+      "preview": true,
+      "thumbnail": false,
+      "open": true
+    },
+    {
+      "id": "org.videolan.voc",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false,
+      "open": true
     },
     {
       "id": "public.flc-animation",

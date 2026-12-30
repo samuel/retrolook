@@ -1,4 +1,4 @@
-// Command retrolook is a Quick Look extension for old graphics formats.
+// Command retrolook is a Quick Look extension for old graphics and sound formats.
 package main
 
 import (
@@ -20,6 +20,8 @@ func init() {
 	quicklook.Handle("com.descolada.retrolook.ilbm", quicklook.ImageHandler(ilbm.Decode, ilbm.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.wmf", quicklook.Handler{Preview: previewWMF, Thumbnail: thumbnailWMF})
 	quicklook.Handle("com.descolada.retrolook.ripscrip", quicklook.Handler{Preview: previewRIP, Thumbnail: thumbnailRIP})
+	quicklook.Handle("com.descolada.retrolook.voc", quicklook.Handler{Preview: previewVOC})
+	quicklook.Handle("org.videolan.voc", quicklook.Handler{Preview: previewVOC}) // when VLC is installed
 }
 
 func main() {
