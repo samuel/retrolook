@@ -94,6 +94,53 @@ func TestSongInfoEmptyNames(t *testing.T) {
 	}
 }
 
+func TestWrapMessage(t *testing.T) {
+	word := strings.Repeat("a", 50)
+	for name, tc := range map[string]struct{ message, want []string }{
+		"none":        {nil, nil},
+		"empty lines": {[]string{"", "a", "", "", "b", " ", "", "", "c", ""}, []string{"a", "", "", "b", "", "c"}},
+		"full line":   {[]string{word + word[:30]}, []string{word + word[:30]}},
+		"words":       {[]string{"  " + word + "  " + word + " b"}, []string{"  " + word + " ", word + " b"}},
+		"long word":   {[]string{word + word}, []string{word + word[:30], word[:20]}},
+	} {
+		if got := wrapMessage(tc.message); !slices.Equal(got, tc.want) {
+			t.Errorf("%s: got %q, want %q", name, got, tc.want)
+		}
+	}
+	got := wrapMessage(slices.Repeat([]string{"a"}, 100))
+	if len(got) != maxSongMessage || got[len(got)-1] != "(56 more lines)" {
+		t.Errorf("long message has %d lines and ends with %q", len(got), got[len(got)-1])
+	}
+}
+
+// The largest message has to leave space for names.
+func TestSongInfoMessage(t *testing.T) {
+	m := &it.Module{Message: strings.Repeat(strings.Repeat("a", 200)+"\r", 100)}
+	for range 99 {
+		m.Samples = append(m.Samples, &it.Sample{Name: "name"})
+	}
+	info := newSongInfo(m, time.Minute)
+	if len(info.message) != maxSongMessage {
+		t.Errorf("message has %d lines, want %d", len(info.message), maxSongMessage)
+	}
+	picture, err := info.draw()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := picture.Bounds().Dx(), 3456; got > want {
+		t.Errorf("width = %d, want at most %d", got, want)
+	}
+
+	// Without names, the picture is only large enough for the message.
+	info = newSongInfo(&it.Module{Message: strings.Repeat("a", songMessageWidth)}, time.Minute)
+	if picture, err = info.draw(); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := picture.Bounds().Dx(), 1728; got != want {
+		t.Errorf("width = %d, want %d", got, want)
+	}
+}
+
 func TestSongInfoSize(t *testing.T) {
 	for count, want := range map[int]image.Point{
 		0:    {1152, 864},

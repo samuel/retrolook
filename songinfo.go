@@ -5,6 +5,7 @@ import (
 	"image"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"samuelks.com/ansi"
 	"samuelks.com/tracker"
@@ -21,6 +22,7 @@ const (
 	gray     = 7
 	darkGray = 8
 	yellow   = 11
+	white    = 15
 )
 
 // Sizes of the picture in characters.
@@ -33,12 +35,16 @@ const (
 	songHeaderRows  = 5 // with an empty row above and below
 	// More columns would be too small to read.
 	minSongColumns, maxSongColumns = 2, 6
+	// Most messages have shorter lines, but some have a line for each paragraph.
+	songMessageWidth = 80
+	maxSongMessage   = 45 // lines
 )
 
 // songInfo describes a song. The authors often used the names for a message.
 type songInfo struct {
 	title   string
 	details []string // up to 2 lines
+	message []string // lines of up to songMessageWidth
 	names   []nameList
 }
 
@@ -79,6 +85,7 @@ func newSongInfo(song tracker.Module, length time.Duration) songInfo {
 			}
 		}
 	case *it.Module:
+		info.message = wrapMessage(m.MessageLines())
 		speed, tempo = int(m.InitialSpeed), int(m.InitialTempo)
 		if m.Flags&it.FlagInstruments != 0 {
 			title = "Instruments"
@@ -129,17 +136,57 @@ func modNamesFromPC(m *mod.Mod) []string {
 	return names
 }
 
+// wrapMessage splits long lines between words. It leaves out empty lines at the start, and replaces three or more in a row
+// with one. A message that's too long ends with the number of lines that are missing.
+func wrapMessage(message []string) []string {
+	var lines []string
+	empty := 0
+	for _, line := range message {
+		if strings.TrimSpace(line) == "" {
+			empty++
+			continue
+		}
+		if empty > maxEmptyLines {
+			empty = 1
+		}
+		if len(lines) != 0 {
+			lines = append(lines, make([]string, empty)...)
+		}
+		empty = 0
+		rest := []rune(line)
+		for len(rest) > songMessageWidth {
+			end := songMessageWidth
+			for i := end; i > 0; i-- {
+				if rest[i] == ' ' {
+					end = i
+					break
+				}
+			}
+			lines = append(lines, string(rest[:end]))
+			rest = []rune(strings.TrimLeft(string(rest[end:]), " "))
+		}
+		lines = append(lines, string(rest))
+	}
+	if len(lines) > maxSongMessage {
+		more := len(lines) - maxSongMessage + 1
+		lines = append(lines[:maxSongMessage-1], fmt.Sprintf("(%d more lines)", more))
+	}
+	return lines
+}
+
+// maxEmptyLines is how many empty lines or names stay between others. They can separate paragraphs.
+const maxEmptyLines = 2
+
 // addNames adds a list if it has any names. Empty ones between others can separate paragraphs, so one or two of them
 // stay, and an empty line without a number replaces more.
 func (s *songInfo) addNames(title string, names []numberedName) {
-	const maxEmpty = 2
 	var kept, empty []numberedName
 	for _, n := range names {
 		if strings.TrimSpace(n.name) == "" {
 			empty = append(empty, n)
 			continue
 		}
-		if len(empty) > maxEmpty {
+		if len(empty) > maxEmptyLines {
 			empty = []numberedName{{}}
 		}
 		kept = append(append(kept, empty...), n)
@@ -197,13 +244,23 @@ func (s *songInfo) draw() (image.Image, error) {
 		}
 	}
 
+	top := songHeaderRows // of the names
+	var messageWidth int
+	if len(s.message) != 0 {
+		top += len(s.message) + 1
+		for _, line := range s.message {
+			messageWidth = max(messageWidth, utf8.RuneCountInString(line))
+		}
+	}
+
 	var width, height, rows int
 	columns := minSongColumns
 	for ; ; columns++ {
 		width = songMargin*2 + columns*songColumnWidth - (songColumnWidth - songNumberWidth - songNameWidth)
 		height = width * 3 / 8 // 4:3 with characters of 8x16 pixels
-		rows = height - songHeaderRows - 1
-		if len(lines) <= columns*rows || columns == maxSongColumns {
+		rows = height - top - 1
+		fits := len(lines) <= columns*rows && messageWidth <= width-2*songMargin && rows >= 0
+		if fits || columns == maxSongColumns {
 			break
 		}
 	}
@@ -234,8 +291,11 @@ func (s *songInfo) draw() (image.Image, error) {
 	for i, line := range s.details {
 		write(songMargin, 2+i, width-2*songMargin, line, gray)
 	}
+	for i, line := range s.message {
+		write(songMargin, songHeaderRows+i, width-2*songMargin, line, white)
+	}
 	for i, line := range lines {
-		x, y := songMargin+i/rows*songColumnWidth, songHeaderRows+i%rows
+		x, y := songMargin+i/rows*songColumnWidth, top+i%rows
 		if line.number != "" {
 			write(x, y, songNumberWidth, line.number, darkGray)
 			x += songNumberWidth

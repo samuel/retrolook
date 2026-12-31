@@ -22,8 +22,9 @@ Sounds play in Quick Look with the usual controls, but don't have thumbnails. Se
 repeat play once.
 
 Tracker modules also play once, for up to 10 minutes. The preview shows the title, details such as the number of
-channels, and the names of the samples and instruments, which many authors used for a message. AdLib instruments in
-Scream Tracker 3 modules are silent. A large module can take a few seconds to appear.
+channels, and the names of the samples and instruments, which many authors used for a message. Impulse Tracker
+modules can also have a separate message, which is above the names. AdLib instruments in Scream Tracker 3 modules are
+silent. A large module can take a few seconds to appear.
 
 ## Installing
 
