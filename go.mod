@@ -12,6 +12,7 @@ require (
 	samuelks.com/psp v0.0.0-20261224003637-6692d586732d
 	samuelks.com/quicklook v0.8.0
 	samuelks.com/ripscrip v0.4.0
+	samuelks.com/tracker v0.1.0
 	samuelks.com/voc v0.1.0
 	samuelks.com/wmf v0.1.2
 )
@@ -19,4 +20,5 @@ require (
 require (
 	golang.org/x/image v0.49.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
+	samuelks.com/dsp v0.1.0 // indirect
 )

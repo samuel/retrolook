@@ -14,11 +14,15 @@ RetroLook adds Quick Look previews and thumbnails for old graphics and sound for
 | Windows Metafile (clip art) | `.wmf`, `.wmz` |
 | FLIC animation (Autodesk Animator) | `.fli`, `.flc` |
 | Creative Voice sound (Sound Blaster) | `.voc` |
+| Tracker module (ProTracker, Scream Tracker 3, FastTracker 2, and Impulse Tracker) | `.mod`, `.s3m`, `.xm`, `.it` |
 
 FLIC files may not have thumbnails, because macOS 27 uses its own thumbnails for video and doesn't support FLIC.
 
 Sounds play in Quick Look with the usual controls, but don't have thumbnails. Sections of a Creative Voice file that
 repeat play once.
+
+Tracker modules also play once, for up to 10 minutes. AdLib instruments in Scream Tracker 3 modules are silent. A large
+module can take a few seconds to appear.
 
 ## Installing
 

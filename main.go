@@ -22,6 +22,13 @@ func init() {
 	quicklook.Handle("com.descolada.retrolook.ripscrip", quicklook.Handler{Preview: previewRIP, Thumbnail: thumbnailRIP})
 	quicklook.Handle("com.descolada.retrolook.voc", quicklook.Handler{Preview: previewVOC})
 	quicklook.Handle("org.videolan.voc", quicklook.Handler{Preview: previewVOC}) // when VLC is installed
+	for _, id := range []string{
+		"com.descolada.retrolook.tracker",
+		// When VLC or IINA is installed.
+		"org.videolan.mod", "org.videolan.s3m", "org.videolan.xm", "org.videolan.it", "io.iina.xm",
+	} {
+		quicklook.Handle(id, quicklook.Handler{Preview: previewTracker})
+	}
 }
 
 func main() {

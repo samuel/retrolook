@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "minimumOS": "15.0",
   "types": [
     {
@@ -174,6 +174,65 @@
     },
     {
       "id": "org.videolan.voc",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false,
+      "open": true
+    },
+    {
+      "id": "com.descolada.retrolook.tracker",
+      "declare": "imported",
+      "description": "Tracker module",
+      "extensions": [
+        "mod",
+        "s3m",
+        "xm",
+        "it"
+      ],
+      "mimeTypes": [
+        "audio/x-mod",
+        "audio/x-s3m",
+        "audio/x-xm",
+        "audio/x-it"
+      ],
+      "conformsTo": [
+        "public.audio"
+      ],
+      "referenceURL": "https://en.wikipedia.org/wiki/Module_file",
+      "preview": true,
+      "thumbnail": false,
+      "open": true
+    },
+    {
+      "id": "org.videolan.mod",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false,
+      "open": true
+    },
+    {
+      "id": "org.videolan.s3m",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false,
+      "open": true
+    },
+    {
+      "id": "org.videolan.xm",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false,
+      "open": true
+    },
+    {
+      "id": "org.videolan.it",
+      "declare": "none",
+      "preview": true,
+      "thumbnail": false,
+      "open": true
+    },
+    {
+      "id": "io.iina.xm",
       "declare": "none",
       "preview": true,
       "thumbnail": false,
