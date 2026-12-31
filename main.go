@@ -2,6 +2,8 @@
 package main
 
 import (
+	"samuelks.com/atarist/degas"
+	"samuelks.com/atarist/neochrome"
 	"samuelks.com/ilbm"
 	"samuelks.com/macpaint"
 	"samuelks.com/pcx"
@@ -18,6 +20,8 @@ func init() {
 	quicklook.Handle("com.descolada.retrolook.xbin", quicklook.Handler{Preview: previewANSI, Thumbnail: thumbnailANSI, Match: matchXBin})
 	quicklook.Handle("public.flc-animation", quicklook.Handler{Preview: previewFLIC, Thumbnail: thumbnailFLIC})
 	quicklook.Handle("com.descolada.retrolook.ilbm", quicklook.ImageHandler(ilbm.Decode, ilbm.DecodeConfig))
+	quicklook.Handle("com.descolada.retrolook.degas", atariHandler(degas.Decode, degas.DecodeConfig))
+	quicklook.Handle("com.descolada.retrolook.neochrome", atariHandler(neochrome.Decode, neochrome.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.wmf", quicklook.Handler{Preview: previewWMF, Thumbnail: thumbnailWMF})
 	quicklook.Handle("com.descolada.retrolook.ripscrip", quicklook.Handler{Preview: previewRIP, Thumbnail: thumbnailRIP})
 	quicklook.Handle("com.descolada.retrolook.voc", quicklook.Handler{Preview: previewVOC})

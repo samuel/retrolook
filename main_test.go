@@ -57,6 +57,10 @@ func TestSamples(t *testing.T) {
 		"ham8.iff":        "32×16 • RGB • ham8.iff",
 		"pbm.lbm":         "21×6 • 256 Color • pbm.lbm",
 		"mask.ilbm":       "24×8 • RGB • mask.ilbm",
+		"image.pi1":       "320×200 • 16 Color • image.pi1",
+		"image.pc2":       "640×400 • 4 Color • image.pc2",
+		"image.pc3":       "640×400 • 2 Color • image.pc3",
+		"image.neo":       "320×200 • 16 Color • image.neo",
 	} {
 		t.Run(name, func(t *testing.T) {
 			path := filepath.Join("testdata", name)

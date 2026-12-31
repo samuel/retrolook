@@ -11,6 +11,8 @@ RetroLook adds Quick Look previews and thumbnails for old graphics and sound for
 | XBin art (text art with its own font and colors) | `.xb` |
 | RIPscrip drawing (BBS graphics) | `.rip` |
 | ILBM image (Deluxe Paint) | `.iff`, `.lbm`, `.ilbm` |
+| DEGAS image (Atari ST) | `.pi1`, `.pi2`, `.pi3`, `.pc1`, `.pc2`, `.pc3` |
+| NEOchrome image (Atari ST) | `.neo` |
 | Windows Metafile (clip art) | `.wmf`, `.wmz` |
 | FLIC animation (Autodesk Animator) | `.fli`, `.flc` |
 | Creative Voice sound (Sound Blaster) | `.voc` |

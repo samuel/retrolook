@@ -122,6 +122,39 @@
       "thumbnail": true
     },
     {
+      "id": "com.descolada.retrolook.degas",
+      "declare": "imported",
+      "description": "DEGAS image",
+      "extensions": [
+        "pi1",
+        "pi2",
+        "pi3",
+        "pc1",
+        "pc2",
+        "pc3"
+      ],
+      "conformsTo": [
+        "public.image"
+      ],
+      "referenceURL": "https://en.wikipedia.org/wiki/DEGAS_(software)",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
+      "id": "com.descolada.retrolook.neochrome",
+      "declare": "imported",
+      "description": "NEOchrome image",
+      "extensions": [
+        "neo"
+      ],
+      "conformsTo": [
+        "public.image"
+      ],
+      "referenceURL": "https://en.wikipedia.org/wiki/NEOchrome",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
       "id": "com.descolada.retrolook.wmf",
       "declare": "imported",
       "description": "Windows Metafile",
