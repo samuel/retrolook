@@ -5,6 +5,7 @@ RetroLook adds Quick Look previews and thumbnails for old graphics and sound for
 | Format         | Extensions |
 | -------------- | ---------- |
 | PCX image | `.pcx` |
+| DCX image (several PCX images, such as a fax) | `.dcx` |
 | PaintShop Pro image | `.psp`, `.pspimage` |
 | MacPaint image | `.mac` |
 | ANSI art | `.ans`, `.ansi` |
@@ -13,10 +14,14 @@ RetroLook adds Quick Look previews and thumbnails for old graphics and sound for
 | ILBM image (Deluxe Paint) | `.iff`, `.lbm`, `.ilbm` |
 | DEGAS image (Atari ST) | `.pi1`, `.pi2`, `.pi3`, `.pc1`, `.pc2`, `.pc3` |
 | NEOchrome image (Atari ST) | `.neo` |
+| Microsoft Paint image (Windows 1 and 2) | `.msp` |
+| Sun raster image | `.ras`, `.sun`, `.im1`, `.im8`, `.im24`, `.im32` |
 | Windows Metafile (clip art) | `.wmf`, `.wmz` |
 | FLIC animation (Autodesk Animator) | `.fli`, `.flc` |
 | Creative Voice sound (Sound Blaster) | `.voc` |
 | Tracker module (ProTracker, Scream Tracker 3, FastTracker 2, and Impulse Tracker) | `.mod`, `.s3m`, `.xm`, `.it` |
+
+Previews of DCX files show the first image.
 
 FLIC files may not have thumbnails, because macOS 27 uses its own thumbnails for video and doesn't support FLIC.
 

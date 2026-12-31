@@ -22,6 +22,23 @@
       "thumbnail": true
     },
     {
+      "id": "com.descolada.retrolook.dcx",
+      "declare": "imported",
+      "description": "DCX image",
+      "extensions": [
+        "dcx"
+      ],
+      "mimeTypes": [
+        "image/x-dcx"
+      ],
+      "conformsTo": [
+        "public.image"
+      ],
+      "referenceURL": "http://fileformats.archiveteam.org/wiki/DCX",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
       "id": "com.descolada.retrolook.paintshoppro",
       "declare": "imported",
       "description": "PaintShop Pro image",
@@ -151,6 +168,42 @@
         "public.image"
       ],
       "referenceURL": "https://en.wikipedia.org/wiki/NEOchrome",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
+      "id": "com.descolada.retrolook.msp",
+      "declare": "imported",
+      "description": "Microsoft Paint image",
+      "extensions": [
+        "msp"
+      ],
+      "conformsTo": [
+        "public.image"
+      ],
+      "referenceURL": "http://fileformats.archiveteam.org/wiki/MSP_(Microsoft_Paint)",
+      "preview": true,
+      "thumbnail": true
+    },
+    {
+      "id": "com.descolada.retrolook.sunraster",
+      "declare": "imported",
+      "description": "Sun raster image",
+      "extensions": [
+        "ras",
+        "sun",
+        "im1",
+        "im8",
+        "im24",
+        "im32"
+      ],
+      "mimeTypes": [
+        "image/x-sun-raster"
+      ],
+      "conformsTo": [
+        "public.image"
+      ],
+      "referenceURL": "https://en.wikipedia.org/wiki/Sun_Raster",
       "preview": true,
       "thumbnail": true
     },

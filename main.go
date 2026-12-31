@@ -6,13 +6,17 @@ import (
 	"samuelks.com/atarist/neochrome"
 	"samuelks.com/ilbm"
 	"samuelks.com/macpaint"
+	"samuelks.com/msp"
 	"samuelks.com/pcx"
+	"samuelks.com/pcx/dcx"
 	"samuelks.com/psp"
 	"samuelks.com/quicklook"
+	"samuelks.com/sunraster"
 )
 
 func init() {
 	quicklook.Handle("com.descolada.retrolook.pcx", quicklook.ImageHandler(pcx.Decode, pcx.DecodeConfig))
+	quicklook.Handle("com.descolada.retrolook.dcx", quicklook.ImageHandler(dcx.Decode, dcx.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.paintshoppro", quicklook.ImageHandler(psp.Decode, psp.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.macpaint", quicklook.ImageHandler(macpaint.Decode, macpaint.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.ansi", quicklook.Handler{Preview: previewANSI, Thumbnail: thumbnailANSI})
@@ -22,6 +26,9 @@ func init() {
 	quicklook.Handle("com.descolada.retrolook.ilbm", quicklook.ImageHandler(ilbm.Decode, ilbm.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.degas", atariHandler(degas.Decode, degas.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.neochrome", atariHandler(neochrome.Decode, neochrome.DecodeConfig))
+	quicklook.Handle("com.descolada.retrolook.msp", quicklook.ImageHandler(allowIncomplete(msp.Decode), msp.DecodeConfig))
+	quicklook.Handle("com.descolada.retrolook.sunraster",
+		quicklook.ImageHandler(allowIncomplete(sunraster.Decode), sunraster.DecodeConfig))
 	quicklook.Handle("com.descolada.retrolook.wmf", quicklook.Handler{Preview: previewWMF, Thumbnail: thumbnailWMF})
 	quicklook.Handle("com.descolada.retrolook.ripscrip", quicklook.Handler{Preview: previewRIP, Thumbnail: thumbnailRIP})
 	quicklook.Handle("com.descolada.retrolook.voc", quicklook.Handler{Preview: previewVOC})

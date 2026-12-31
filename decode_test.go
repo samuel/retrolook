@@ -9,8 +9,8 @@ import (
 	"samuelks.com/quicklook"
 )
 
-func TestAtariIncomplete(t *testing.T) {
-	for _, name := range []string{"image.neo", "image.pi1", "image.pc2"} {
+func TestIncomplete(t *testing.T) {
+	for _, name := range []string{"image.neo", "image.pi1", "image.pc2", "image.msp", "image.ras"} {
 		b, err := os.ReadFile(filepath.Join("testdata", name))
 		if err != nil {
 			t.Fatal(err)

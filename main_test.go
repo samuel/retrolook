@@ -61,6 +61,9 @@ func TestSamples(t *testing.T) {
 		"image.pc2":       "640×400 • 4 Color • image.pc2",
 		"image.pc3":       "640×400 • 2 Color • image.pc3",
 		"image.neo":       "320×200 • 16 Color • image.neo",
+		"image.msp":       "630×400 • 2 Color • image.msp",
+		"image.ras":       "320×200 • 256 Color • image.ras",
+		"image.dcx":       "320×200 • 256 Color • image.dcx",
 	} {
 		t.Run(name, func(t *testing.T) {
 			path := filepath.Join("testdata", name)

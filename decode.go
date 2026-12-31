@@ -9,17 +9,25 @@ import (
 	"samuelks.com/quicklook"
 )
 
+// allowIncomplete makes decode succeed if it returns part of an image because the file is damaged.
+func allowIncomplete(decode func(io.Reader) (image.Image, error)) func(io.Reader) (image.Image, error) {
+	return func(r io.Reader) (image.Image, error) {
+		m, err := decode(r)
+		if m != nil && errors.Is(err, io.ErrUnexpectedEOF) {
+			slog.Warn("Image is incomplete")
+			return m, nil
+		}
+		return m, err
+	}
+}
+
 // atariHandler returns a handler for pictures of the Atari ST.
 func atariHandler(
 	decode func(io.Reader) (image.Image, error), decodeConfig func(io.Reader) (image.Config, error),
 ) quicklook.Handler {
 	return quicklook.ImageHandler(
 		func(r io.Reader) (image.Image, error) {
-			m, err := decode(r)
-			if m != nil && errors.Is(err, io.ErrUnexpectedEOF) {
-				slog.Warn("Picture is incomplete")
-				err = nil
-			}
+			m, err := allowIncomplete(decode)(r)
 			if err != nil {
 				return nil, err
 			}
