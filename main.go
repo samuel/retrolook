@@ -33,6 +33,7 @@ func init() {
 
 func main() {
 	quicklook.EnlargeImages(quicklook.EnlargeAuto)
+	quicklook.AudioPicture(true)
 	quicklook.ImageBackground(quicklook.BackgroundCheckerboard)
 	quicklook.Main()
 }

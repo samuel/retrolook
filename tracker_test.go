@@ -73,6 +73,7 @@ func TestTrackerSample(t *testing.T) {
 	if !hasSound(a.Samples) {
 		t.Error("song is silent")
 	}
+	checkGolden(t, a.Picture, path+".png")
 }
 
 // The format comes from the content, so every type has to accept a MOD file.

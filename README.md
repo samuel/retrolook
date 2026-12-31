@@ -21,8 +21,9 @@ FLIC files may not have thumbnails, because macOS 27 uses its own thumbnails for
 Sounds play in Quick Look with the usual controls, but don't have thumbnails. Sections of a Creative Voice file that
 repeat play once.
 
-Tracker modules also play once, for up to 10 minutes. AdLib instruments in Scream Tracker 3 modules are silent. A large
-module can take a few seconds to appear.
+Tracker modules also play once, for up to 10 minutes. The preview shows the title, details such as the number of
+channels, and the names of the samples and instruments, which many authors used for a message. AdLib instruments in
+Scream Tracker 3 modules are silent. A large module can take a few seconds to appear.
 
 ## Installing
 
@@ -68,8 +69,12 @@ goql settings RetroLook enlarge 4x   # change one
 - `background`: transparent images are in front of a `checkerboard`. Choose `white`, `black`, or `none` to see
   the window behind them.
 
-The `enlarge` setting only applies to Quick Look. The settings don't apply to sounds, or to FLIC animations, RIPscrip
-drawings, and Windows Metafiles, which always fill the window. Metafiles have a white background. RIPscrip drawings are stretched so that circles are round.
+- `audio-picture`: previews of tracker modules show their details (`on`). Choose `off` to only see the controls for
+  audio in Quick Look.
+
+The `audio-picture` and `enlarge` settings only apply to Quick Look. The other settings don't apply to sounds, or to
+FLIC animations, RIPscrip drawings, and Windows Metafiles, which always fill the window. Metafiles have a white
+background. RIPscrip drawings are stretched so that circles are round.
 
 ## Troubleshooting
 

@@ -26,7 +26,7 @@ const (
 	maxSongTime = 8 * time.Second
 )
 
-// previewTracker plays a tracker module once. A very long or complex song plays up to a limit.
+// previewTracker plays a tracker module once, and shows its details. A very long or complex song plays up to a limit.
 func previewTracker(ctx context.Context, req *quicklook.Request) (quicklook.Preview, error) {
 	deadline := time.Now().Add(maxSongTime)
 	f, err := os.Open(req.Path)
@@ -56,7 +56,14 @@ func previewTracker(ctx context.Context, req *quicklook.Request) (quicklook.Prev
 	if name := song.Title(); name != "" {
 		title = name + " • " + title
 	}
-	return &quicklook.AudioPreview{Title: title, SampleRate: songRate, Channels: 2, Samples: samples}, nil
+	info := newSongInfo(song, time.Duration(len(samples)/2)*time.Second/songRate)
+	picture, err := info.draw()
+	if err != nil {
+		return nil, err
+	}
+	return &quicklook.AudioPreview{
+		Title: title, SampleRate: songRate, Channels: 2, Samples: samples, Picture: picture,
+	}, nil
 }
 
 // renderSong returns the song as interleaved stereo. With an error it returns the part before it.
