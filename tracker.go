@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"time"
 
 	"samuelks.com/quicklook"
@@ -18,6 +19,8 @@ const (
 	songRate = 44100
 	// maxSongFrames is 10 minutes, which makes a file of about 100 MB for Quick Look.
 	maxSongFrames = 10 * 60 * songRate
+	// minSongGrowth is the space for samples to start with, for about 48 seconds of stereo.
+	minSongGrowth = 1 << 22
 	// maxSongTime is how long a song can take to render. It's below the default of quicklook.Limits.Time, so that the
 	// start of a complex song still plays on a slow Mac.
 	maxSongTime = 8 * time.Second
@@ -69,6 +72,10 @@ func renderSong(ctx context.Context, p tracker.Player, maxFrames int, deadline t
 			return samples, errors.New("song takes too long to render")
 		}
 		n, err := p.Process([][]float32{left[:size], right[:size]})
+		if len(samples)+2*n > cap(samples) {
+			// Append grows large slices in smaller steps, which copies a long song many times.
+			samples = slices.Grow(samples, max(len(samples), minSongGrowth))
+		}
 		for i := range n {
 			samples = append(samples, toInt16(left[i]), toInt16(right[i]))
 		}
