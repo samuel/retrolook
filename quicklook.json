@@ -1,7 +1,7 @@
 {
   "name": "RetroLook",
   "bundleID": "com.descolada.RetroLook",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "minimumOS": "15.0",
   "types": [
     {
